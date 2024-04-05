@@ -11,7 +11,7 @@ Chroma In (pin 40) gets filtered signal from Composite Video IN + Color Control,
 
 ## Injecting Chroma Signal From S-Video
 
-To inject Chroma signal from S-Video we can remove C503 capacitor, and add a SPDT toggle switch that would allow you to switch from SVIDEO Chroma Input to Chroma signal filtered out from Video IN (point B). 
+To inject Chroma signal from S-Video we can remove C503 capacitor, and add a SPDT toggle switch that would allow you to switch from S-Video Chroma Input to Chroma signal filtered out from Video IN (point B). 
 Luma signal can be connected straight to Video IN. The circuit would look like this:
 
 <p align="center">
@@ -21,7 +21,7 @@ Luma signal can be connected straight to Video IN. The circuit would look like t
 I also added a 75 ohms resistor from Chroma to GND as suggested in Datasheet.
 You could also use the extra 3 spare pins of the SPDT switch to toggle Composite Video IN off/on, but as this involved cutting the Video In cable, I decided not to do it; this means that you will not be able to have both signals connected at the same time (S-Video + Composite Video).
 
-## Adding SVIDEO connector
+## Adding S-Video connector
 
 S-Video connector and toggle switch can be easily added to the rear part of the TV just by drilling two extra holes:
 
