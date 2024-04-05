@@ -2,7 +2,7 @@
 
 Hitachi CPT-1420R is a PAL-N/M & NTSC 14" TV set that has RF and composite video input.
 
-From CPT-1420R Schematics we can see that this set uses Sanyo LA7680 Signal Processor IC.
+From [CPT-1420R Schematics](https://github.com/charlysan/crt_stuff/blob/main/docs/Hitachi%20CPT-1420R%20Schematic.pdf) we can see that this set uses [Sanyo LA7680](https://github.com/charlysan/crt_stuff/blob/main/docs/LA7680.PDF) Signal Processor IC.
 Chroma In (pin 40) gets filtered signal from Composite Video IN + Color Control, passing through C503 decoupling capacitor (0.01uF):
 
 <p align="center">
