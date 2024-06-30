@@ -157,6 +157,12 @@ A color multiscan monitor with a 14-inch diagonal, suitable for displaying TTL H
   <small>CGA - PoP</small>
 </p>
 
+<p align="center">
+  <img width="70%" src="./img/schneider_ms14/cga/ms14_cga_bl.jpg">
+  <br>
+  <small>CGA - BlockOut</small>
+</p>
+
 #### TTL - Hercules 
 
 <p align="center">
