@@ -188,7 +188,7 @@ A color multiscan monitor with a 14-inch diagonal, suitable for displaying TTL H
 
 ### Videos
 
-- ![CGA Video Test](https://www.youtube.com/watch?v=e8pEjks0jBo)
+- [CGA Video Test](https://www.youtube.com/watch?v=e8pEjks0jBo)
 
 
 ### Related Links:
