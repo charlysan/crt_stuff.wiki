@@ -6,3 +6,5 @@
 
 
 - [Schneider MS14 MultiScan Monitor](https://github.com/charlysan/crt_stuff/wiki/Schneider-MS14-MultiScan-Monitor)
+
+- [I2C Data Injection In Panasonic CRT (Micronas VCT)](https://github.com/charlysan/crt_stuff/wiki/I2C-Data-Injection-In-Panasonic-CRT.md)
