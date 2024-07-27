@@ -12,6 +12,7 @@ This guide explains how to sniff and decode data transmitted through the I2C bus
   - [Trying to read one byte from EEPROM](#trying-to-read-one-byte-from-eeprom)
   - [Avoiding data corruption on the bus](#avoiding-data-corruption-on-the-bus)
   - [Bootloader Mode](#bootloader-mode)
+  - [vctpi cli tool](#vctpi-cli-tool)
 - [VCT architecture](#vct-architecture)
 - [Configure Component Video Input as RGB](#configure-component-video-input-as-rgb)
   - [RGB/YPbPr to YCrCb Matrix](#rgbypbpr-to-ycrcb-matrix)
@@ -62,7 +63,6 @@ Let's hook up the logic analyzer to SCL, SDA and GND. Startup sequence (when TV 
   <br>
   <small>i2c - startup</small>
 </p>
-I
 
 The first part shows some interesting readings:
 
@@ -244,7 +244,7 @@ class VCTI2C(object):
 
 **Important**: For I2C to work, you must pull up both lines (SDA and SCL).
 
-And you can then expose this as a cli-tool using `argparse` 
+And you can then expose this as a cli-tool using `argparse`.
 
 In next section I will explain what `FA1` line is.
 
@@ -316,6 +316,11 @@ You can also startup the TV in `bootloader` mode. This will allow you to interac
 
 To enter bootloader mode you have to pull `SCL` low while turning on the TV.
 Thanks [Ondrej](https://github.com/ondrej-zary/vct_flash/issues/1) for sharing that information with me.
+
+
+#### vctpi cli tool
+
+The cli-tool (that I called vctpi) used above can be found [here](https://github.com/charlysan/vctpi).
 
 ### VCT architecture
 
