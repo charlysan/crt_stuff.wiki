@@ -2,6 +2,30 @@
 
 This guide explains how to sniff and decode data transmitted through the I2C bus of a Panasonic TC-21FX30LA CRT powered by a Micronas VCT 49xyI controller. Additionally, it covers how to inject data into the bus using a Raspberry Pi to modify VCT registers and external memory. Finally, it presents a practical use case where Component analog video inputs (YPbPr) are forced to behave as RGB analog, and shows how a cheap ESP8266 microcontroller can be used for this task without causing data corruption on the bus.
 
+## Table of contents
+- [Disclaimer](#disclaimer)
+- [Tools and equipment used](#tools-and-equipment-used)
+- [Sniff and decode i2c data](#sniff-and-decode-i2c-data)
+- [Reading E2 EEPROM (TV Settings)](#reading-e2-eeprom-tv-settings)
+- [Writing to E2 EEPROM](#writing-to-e2-eeprom)
+- [Interfacing I2C BUS Using a Raspberry Pi and Python](#interfacing-i2c-bus-using-a-raspberry-pi-and-python)
+  - [Trying to read one byte from EEPROM](#trying-to-read-one-byte-from-eeprom)
+  - [Avoiding data corruption on the bus](#avoiding-data-corruption-on-the-bus)
+  - [Bootloader Mode](#bootloader-mode)
+- [VCT architecture](#vct-architecture)
+- [Configure Component Video Input as RGB](#configure-component-video-input-as-rgb)
+  - [RGB/YPbPr to YCrCb Matrix](#rgbypbpr-to-ycrcb-matrix)
+  - [Synchronization](#synchronization)
+  - [Applying the changes](#applying-the-changes)
+  - [First test using Amiga 500 video output](#first-test-using-amiga-500-video-output)
+  - [Clamping](#clamping)
+- [Persisting the changes](#persisting-the-changes)
+  - [Brute Force](#brute-force)
+  - [Modifying the firmware](#modifying-the-firmware)
+  - [Inject data while i2c bus is busy (Clock Stretching)](#inject-data-while-i2c-bus-is-busy-clock-stretching)
+- [Using ESP8266 to inject data into the bus](#using-esp8266-to-inject-data-into-the-bus)
+
+
 ### Disclaimer
 
 This guide is intended for educational purposes only. The procedures described herein involve modifying the internal operation of Panasonic TC-21FX30LA CRT, which may result in unintended consequences, including but not limited to rendering the TV inoperable.
