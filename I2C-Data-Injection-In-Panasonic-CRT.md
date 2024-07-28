@@ -101,7 +101,7 @@ Micronas VCT datasheet doesn't mention any address in this range (0x50...0x57). 
   <small>E2 memory map</small>
 </p>
 
-So, it is reading the TV settings stored in an external memory accessed through i2c bus:
+So, it is reading the TV settings stored in an external memory accessed via i2c bus:
 
 ```
 0x36 0x00 0x02 0x0 0x00 0x10 0x02 0x0F ...
@@ -146,7 +146,7 @@ We can now read and write to the external EEPROM.
 
 ### Interfacing I2C BUS Using a Raspberry Pi and Python
 
-Now that we know how to read and write bytes to external EEPROM through I2C BUS, let's try to implement a tool to do it using Raspberry Pi and Python.
+Now that we know how to read and write bytes to external EEPROM via I2C BUS, let's try to implement a tool to do it using Raspberry Pi and Python.
 
 For more flexibility I will use a library called [pigpio](https://abyz.me.uk/rpi/pigpio/python.html), that allows you to communicate through I2C BUS using bit-banging (Software), on any GPIO pin.
 
@@ -664,7 +664,7 @@ We've seen that pulling `FA1` low to apply the changes works for testing, but it
 
 #### Brute Force
 
-For first option I could check if E2 EEPROM contains the values for VSP registers `YUVSEL`, `ADCSEL` and `VINSEL6`. This would be great, as it would allow you me switch from Component to RGB just by going to the service menu and edit the memory using the builtin hex editor. In order to find out if some memory offset contains the values for those registers I could run some "brute-force" script with something like this:
+For first option I could check if E2 EEPROM contains the values for VSP registers `YUVSEL`, `ADCSEL` and `VINSEL6`. This would be great, as it would allow me to switch from Component to RGB just by going to the service menu and edit the memory using the builtin hex editor. In order to find out if some memory offset contains the values for those registers I could run some "brute-force" script with something like this:
 ```
 a. read VSP register and store current value
 b. Write to memory space N
@@ -704,7 +704,7 @@ And let's have a look at the bus after `AV3` has been setup:
   <small>BUS after after AV3 setup</small>
 </p>
 
-There are some "gaps" where the bus is idle (SCL and SDA are high), and the largest dT is about `7 ms`. This should be enough time to inject our sequence at 100KHz. However, in order to detect these "idle gaps" I have to define a minimum threshold (Let's say about `3 ms`); the problem with this approach is that there a lot of "gaps" between 2 and 4 ms.
+There are some "gaps" where the bus is idle (SCL and SDA are high), and the largest dT is about `7 ms`. This should be enough time to inject our sequence at 100KHz. However, in order to detect these "idle gaps" I have to define a minimum threshold (Let's say about `3 ms`); the problem with this approach is that there are a lot of "gaps" between 2 and 4 ms.
 
 I could create some logic to detect a `4 ms` gap, and then start the writing sequence from there. So, I might get lucky and hit the `7 ms` gap and I should be OK, but I could also end up in a gap of `4.3 ms`, and I would be writing data while the bus is busy; so, this approach might work, but it is not deterministic.
 
@@ -739,7 +739,7 @@ So, I need something faster; I can't rely on this library for this task. Let's t
 
 ### Using ESP8266 to inject data into the bus
 
-I needed a way to detect a condition where `SCL` stays high for at least `200 ms`, and then write to the bus. An Arduino should be capable of doing this using interrupts, but I wanted to do it using the most simplest and cheapest device I might have around; the answer was `ESP8266`. This microcontroller works with `3.3v`, which is perfect for our use case as `A8` i2c lines are pulled high to `3.3v`. So, I first grabbed a `NodeMCU` board I had, and wrote a very simple firmware that detects this condition using an interrupt, and then write to the bus:
+I needed a way to detect a condition where `SCL` stays high for at least `200 ms`, and then write to the bus. An Arduino should be capable of doing this using interrupts, but I wanted to do it using the most simplest and cheapest device I might have around; the answer was `ESP8266`. This microcontroller works with `3.3v`, which is perfect for our use case as `A8` i2c lines are pulled high to `3.3v`. So, I first grabbed a `NodeMCU` board I had, and wrote a very simple firmware that detects this condition using an interrupt, and then writes to the bus:
 
 ```C
 // YPbPr2RGB i2c switcher for Panasonic TC-21FX30LA (Micronas VCT-49xyI)
@@ -837,7 +837,7 @@ Notice that I am not even using the main loop. As I just need to inject this dat
 </p>
 
 
-And the results with Amiga 500 RGB output connected straight to TV's Component Video Input, and sync is connected to AV1:
+And this is the result with Amiga 500 RGB output connected straight to TV's Component Video Input, and sync is connected to AV1:
 
 <p align="center">
   <img width="70%" src="./img/panasonic_tc_21fx30la/esp8266/nodemcu.gif">
