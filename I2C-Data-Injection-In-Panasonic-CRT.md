@@ -847,3 +847,4 @@ And the results with Amiga 500 RGB output connected straight to TV's Component V
 
 Notice how the TV can't synchronize the video signal coming from A500 (as it is expecting sync at Y). When ESP8266 writes to VSP registers, AV3 switches to sync from CVBS (composite video in 1), and you get a very nice and sharp image.
 
+The firmware for `ESP8266` and installation instructions can be found [here](https://github.com/charlysan/crt_stuff/blob/main/tools/Panasonic/TC-21FX30LA/ypbpr2rgb.ino).
