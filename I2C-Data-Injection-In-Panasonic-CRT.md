@@ -526,13 +526,18 @@ Based on table 2-8, we would also need to set `GOFST` and `RBOFST` to adjust off
 
 My plan to apply the changes will be the following:
 
-Step 1:
+**Step 1**:
+
 a. Turn on TV and set it to `AV3` (Component)
+
 b. Read 3 registers involved: 0x4b, 0x49 and 0x3f
+
 c. Write down these three registers and calculate what the value should be for each of them to meet the requirements.
 
-Step 2:
+**Step 2**:
+
 a. Pull FA1 low
+
 b. Take reg values from step #1b, and write the whole 16 bits for each of them
 
 
