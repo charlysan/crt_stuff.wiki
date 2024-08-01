@@ -25,6 +25,7 @@ This guide explains how to sniff and decode data transmitted through the I2C bus
   - [Modifying the firmware](#modifying-the-firmware)
   - [Inject data while i2c bus is busy (Clock Stretching)](#inject-data-while-i2c-bus-is-busy-clock-stretching)
 - [Using ESP8266 to inject data into the bus](#using-esp8266-to-inject-data-into-the-bus)
+- [Pictures and videos](#pictures-and-videos)
 
 
 ### Disclaimer
@@ -853,3 +854,8 @@ And this is the result with Amiga 500 RGB output connected straight to TV's Comp
 Notice how the TV can't synchronize the video signal coming from A500 (as it is expecting sync at Y). When ESP8266 writes to VSP registers, AV3 switches to sync from CVBS (composite video in 1), and you get a very nice and sharp image.
 
 The firmware for `ESP8266` and installation instructions can be found [here](https://github.com/charlysan/crt_stuff/blob/main/tools/Panasonic/TC-21FX30LA/ypbpr2rgb.ino).
+
+
+## Pictures and videos
+
+- Video: [Amiga 500 connected to Panasonic CRT via component video inputs configured as RGB](https://www.youtube.com/watch?v=MyOoH88Wee0)
