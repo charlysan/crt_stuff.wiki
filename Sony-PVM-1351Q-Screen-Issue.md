@@ -12,7 +12,7 @@ Sony PVM-1351Q exhibiting a washed-out over-bright picture — diagnosis and rep
 <p align="center">
 	<img width="70%" src="./img/sony_pvm_1351q/color_bars_screen_issue.jpg">
   <br>
-  <small>"washed" image</small>
+  <small>"washed-out" image</small>
 </p>
 
 **Settings**:
@@ -55,7 +55,7 @@ Sony PVM-1351Q exhibiting a washed-out over-bright picture — diagnosis and rep
   <small>Bulging caps in PSU Board</small>
 </p>
 
-ESR measurments (using Fnirsi LCR-P1)
+ESR measurements (using Fnirsi LCR-P1)
 
 ```
 C625:
@@ -64,12 +64,12 @@ esr: 0.18 Ohms
 cap: 835 uF
 
 C627:
-vlosss: 1.7
+vloss: 1.7
 esr: 0.11
 cap: 1000uF
 
-C627:
-vlosss: 0.8
+C629:
+vloss: 0.8
 esr: 0.14
 cap: 976uF
 ```
@@ -137,7 +137,7 @@ This resistor measured ~4 MOhms, instead of the expected `680K`.
 
 - I first replaced the bad caps in G board, and reflowed all cold solder joints. However, even though this is critical, it didn't fix or affect the image in any way.
 - After replacing `R722` in neck board, the screen issue was gone.
-   * `G2 = 370V` (with screen pot at min.) vs `647V` with bar resistor.
+   * `G2 = 370V` (with screen pot at min.) vs `647V` with faulty resistor. Expected nominal G2 voltage is ~366V-888V (See Service Manual - page 83)
 
 
 <p align="center">
