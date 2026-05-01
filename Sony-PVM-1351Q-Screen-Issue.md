@@ -156,3 +156,4 @@ This resistor measured ~4 MOhms, instead of the expected `680K`.
 ### References
 
 - [Sony PVM-1351Q Service Manual](https://github.com/charlysan/crt_stuff/blob/main/docs/PVM-1351Q_Service_Manual.pdf)
+- [Shmups Forum Discussion](https://shmups.system11.org/viewtopic.php?p=1596538)
