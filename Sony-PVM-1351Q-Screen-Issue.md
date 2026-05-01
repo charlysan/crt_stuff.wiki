@@ -30,6 +30,13 @@ Sony PVM-1351Q exhibiting a washed-out over-bright picture — diagnosis and rep
 - No visible cold solder joints in Neck Board
 
 #### PSU Board (G Board)
+
+<p align="center">
+	<img width="70%" src="./img/sony_pvm_1351q/g_board.jpg">
+  <br>
+  <small>G Board</small>
+</p>
+
 - Several cold solder joints
    * IC601
    * IC602
